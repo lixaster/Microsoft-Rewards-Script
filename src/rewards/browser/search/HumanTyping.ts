@@ -41,7 +41,7 @@ export async function submitSearch(
     await Promise.all([
         page.waitForURL(
             url =>
-                url.origin === URLs.bing.origin &&
+                (url.origin === URLs.bing.origin || url.origin === 'https://cn.bing.com') &&
                 url.pathname === '/search' &&
                 normalize(url.searchParams.get('q') ?? '') === normalize(query),
             { waitUntil: 'commit', timeout: remaining() }
