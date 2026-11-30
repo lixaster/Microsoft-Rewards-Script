@@ -51,7 +51,7 @@ jobs:
                   const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
                   const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'))
                   const version = pkg.version
-                  const match = typeof version === 'string' && /^([345])\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(version)
+                  const match = typeof version === 'string' && /^([345])\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))?(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(version)
                   const invalidPrerelease = match && match[4]?.split('.').some(part => /^\d+$/.test(part) && part.length > 1 && part.startsWith('0'))
                   if (!match || match[1] !== major || invalidPrerelease || version.length > 128) {
                       throw new Error(`package.json must contain a Docker-compatible ${major}.x version matching the branch.`)
