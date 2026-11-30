@@ -1,9 +1,9 @@
 name: Release and Docker Push
 
 on:
-    push:
-        branches: [v3, v4, v5]
-        paths: [package.json, package-lock.json]
+    # push:
+    #     branches: [v3, v4, v5]
+    #     paths: [package.json, package-lock.json]
     workflow_dispatch:
 
 permissions:
